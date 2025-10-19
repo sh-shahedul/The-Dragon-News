@@ -1,10 +1,11 @@
 import React, { use } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Provider/AuthContext';
 // import { AuthContext } from '../Provider/AuthProvider';
 
 const Register = () => {
-    const {createUser}=use(AuthContext)
+    const navigate = useNavigate()
+    const {createUser,updateProfileuser,setuser}=use(AuthContext)
      const handelRegister =(e)=>{
         e.preventDefault()
         
@@ -17,9 +18,20 @@ const Register = () => {
          createUser(email,password)
          .then(result=>{
             console.log(result.user)
+
+            updateProfileuser({ displayName: name,  photoURL: photo  })
+            .then(()=>{
+                 setuser({...result.user, displayName: name,  photoURL: photo  })
+            })
+            .catch((error)=>{
+                console.log(error)
+                setuser(result.user)
+            })
+           navigate('/')
          })
          .catch( error=>{
             console.log(error.message)
+
          })
      }
 

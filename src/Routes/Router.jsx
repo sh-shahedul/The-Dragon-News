@@ -8,6 +8,7 @@ import LOgIn from "../Pages/LOgIn";
 import Register from "../Pages/Register";
 import NewsDetails from "../Pages/NewsDetails";
 import PrivateRouter from "../Provider/PrivateRouter";
+import Loading from "../Pages/Loading";
 
 
 
@@ -23,7 +24,8 @@ export const router = createBrowserRouter([
       {
         path:'/category/:id',
         element: <CategoryNews></CategoryNews>,
-        loader: ()=>fetch('/news.json')
+        loader: ()=>fetch('/news.json'),
+        hydrateFallbackElement: <Loading></Loading>
       
       },
 
@@ -48,7 +50,8 @@ export const router = createBrowserRouter([
   {
     path: "/newsdetails/:id",
     element: <PrivateRouter><NewsDetails></NewsDetails></PrivateRouter>,
-    loader: ()=>fetch('/news.json')
+    loader: ()=>fetch('/news.json'),
+    hydrateFallbackElement: <Loading></Loading>
   },
   {
     path: "/*",

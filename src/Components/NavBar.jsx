@@ -15,15 +15,16 @@ const NavBar = () => {
     }
     return (
         <div className='md:flex justify-between items-center p-3 '>
-            <div>{user && user.email}</div>
-            <div className='flex gap-10  ml-40 text-gray-600 text-base'>
+            <div></div>
+            <div className='flex gap-10  ml-90 text-gray-600 text-base'>
                 <NavLink to='/'>Home</NavLink>
                 <NavLink to='/about'>About</NavLink>
                 <NavLink to='/career'>Career</NavLink>
                 
             </div>
             <div className='flex gap-7 items-center'>
-                <img src={userlogo} alt="" />
+                  <div className='font-bold text-secondary'>{user && user.displayName}</div>
+                <img className='w-10 h-10 rounded-full' src={user ? user.photoURL: userlogo} alt="" />
                 {
                     user ? <button onClick={handelSignout}  className='btn btn-primary px-10'>Logout</button>: <Link to='/auth/login' className='btn btn-primary px-10'>LogIn</Link>
                 }
